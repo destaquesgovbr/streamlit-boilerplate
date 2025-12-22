@@ -68,15 +68,7 @@ pytest --cov=app tests/
 
 3. Aguarde a aprovação e merge do PR automático
 
-### 2. Credenciais GCP (Configuração Automática)
-
-As credenciais GCP (`GCP_WORKLOAD_IDENTITY_PROVIDER` e `GCP_SERVICE_ACCOUNT`) já estão configuradas como **Organization Variables** na organização `destaquesgovbr`.
-
-**Nenhuma configuração manual é necessária!** Todos os repositórios públicos da organização herdam automaticamente essas variáveis.
-
-> **Nota**: Repositórios privados precisam configurar secrets locais. Consulte a documentação de infraestrutura para detalhes.
-
-### 3. Configurar Nome do App
+### 2. Configurar Nome do App
 
 Edite o arquivo `.github/workflows/build-deploy.yml` e altere a variável `APP_NAME` para o nome registrado no passo 1:
 
@@ -85,7 +77,7 @@ env:
   APP_NAME: seu-app-name  # Altere aqui
 ```
 
-### 4. Atualizar Metadados
+### 3. Atualizar Metadados
 
 Edite o arquivo `.streamlit-app.yaml` com as informações da sua aplicação:
 
@@ -98,7 +90,7 @@ owner:
 # ... outros campos
 ```
 
-### 5. Deploy Automático
+### 4. Deploy Automático
 
 Faça push para a branch `main`:
 
@@ -114,7 +106,7 @@ O GitHub Actions irá automaticamente:
 3. Fazer deploy no Cloud Run
 4. Exibir a URL pública do app
 
-### 6. Acesso a Secrets (Opcional)
+### 5. Acesso a Secrets (Opcional)
 
 Se seu app precisa acessar secrets do Secret Manager:
 
