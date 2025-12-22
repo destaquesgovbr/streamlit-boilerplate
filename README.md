@@ -58,7 +58,7 @@ pytest --cov=app tests/
 
 ### 1. Registrar o App
 
-1. Abra um issue no repositório [destaquesgovbr-infra](https://github.com/destaquesgovbr/destaquesgovbr-infra/issues/new?template=register-streamlit-app.md)
+1. Abra um issue no repositório [infra](https://github.com/destaquesgovbr/infra/issues/new?template=register-streamlit-app.md)
 2. Preencha os dados da aplicação:
    - Nome do app (slug, ex: `budget-analysis`)
    - Nome do repositório
@@ -68,17 +68,13 @@ pytest --cov=app tests/
 
 3. Aguarde a aprovação e merge do PR automático
 
-### 2. Configurar Secrets do GitHub
+### 2. Credenciais GCP (Configuração Automática)
 
-Após o merge e apply do Terraform, você receberá os valores para configurar os seguintes secrets no seu repositório:
+As credenciais GCP (`GCP_WORKLOAD_IDENTITY_PROVIDER` e `GCP_SERVICE_ACCOUNT`) já estão configuradas como **Organization Variables** na organização `destaquesgovbr`.
 
-- `GCP_WORKLOAD_IDENTITY_PROVIDER`
-- `GCP_SERVICE_ACCOUNT`
+**Nenhuma configuração manual é necessária!** Todos os repositórios públicos da organização herdam automaticamente essas variáveis.
 
-Para adicionar secrets:
-1. Vá em Settings → Secrets and variables → Actions
-2. Clique em "New repository secret"
-3. Adicione os dois secrets acima
+> **Nota**: Repositórios privados precisam configurar secrets locais. Consulte a documentação de infraestrutura para detalhes.
 
 ### 3. Configurar Nome do App
 
@@ -122,7 +118,7 @@ O GitHub Actions irá automaticamente:
 
 Se seu app precisa acessar secrets do Secret Manager:
 
-1. Abra um issue em [destaquesgovbr-infra](https://github.com/destaquesgovbr/destaquesgovbr-infra/issues/new?template=request-secret-access.md)
+1. Abra um issue em [infra](https://github.com/destaquesgovbr/infra/issues/new?template=request-secret-access.md)
 2. Especifique quais secrets seu app precisa acessar
 3. Aguarde aprovação e apply do Terraform
 
@@ -177,15 +173,15 @@ Escolha o tier adequado para sua aplicação:
 
 ## Documentação Adicional
 
-- [Plataforma Streamlit DGB - Overview](https://github.com/destaquesgovbr/destaquesgovbr-infra/blob/main/docs/streamlit-platform.md)
+- [Plataforma Streamlit DGB - Overview](https://github.com/destaquesgovbr/infra/blob/main/docs/streamlit-platform.md)
 - [Streamlit Documentation](https://docs.streamlit.io/)
 - [Cloud Run Documentation](https://cloud.google.com/run/docs)
 
 ## Suporte
 
 Para problemas ou dúvidas:
-1. Consulte a [documentação da plataforma](https://github.com/destaquesgovbr/destaquesgovbr-infra/blob/main/docs/streamlit-platform.md)
-2. Abra um issue em [destaquesgovbr-infra](https://github.com/destaquesgovbr/destaquesgovbr-infra/issues)
+1. Consulte a [documentação da plataforma](https://github.com/destaquesgovbr/infra/blob/main/docs/streamlit-platform.md)
+2. Abra um issue em [infra](https://github.com/destaquesgovbr/infra/issues)
 
 ## Licença
 
